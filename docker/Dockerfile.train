@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY config/ config/
+COPY src/ src/
+COPY scripts/ scripts/
+ENV PYTHONUNBUFFERED=1
+CMD bash -lc "python src/data_prep.py && python src/train.py && python src/eval_plots.py"
